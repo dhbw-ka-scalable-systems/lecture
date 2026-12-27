@@ -26,9 +26,9 @@ Fridays 8:30 to 11:45 with a 15-minute break, weekly from 2026-10-02. Session 7 
 | 2 | 2026-10-09 | `Material/Slides/02_Datenarchitektur_Mandantenfaehigkeit_Security.md` | Datenarchitektur, Mandantenfähigkeit & System-Security | 4 | Lu | done |
 | 3 | 2026-10-16 | `Material/Slides/03_Technische_Entscheidungsfindung.md` | Trade-offs, Stakeholder & Kontext | 4 | Si | done |
 | 4 | 2026-10-23 | `Material/Slides/04_Resilienz_Hochverfuegbarkeit.md` | Resilienz, Fehlertoleranz & Hochverfügbarkeit | 4 | Lu | done |
-| 5 | 2026-10-30 | `Material/Slides/05_Architekturstile.md` | Architekturstile | 4 | Si | draft |
+| 5 | 2026-10-30 | `Material/Slides/05_Architekturstile.md` | Architekturstile | 4 | Si | done |
 | 6 | 2026-11-06 | `Material/Slides/06_Betrieb_Observability_Deployment.md` | Betrieb, Observability & Deployment | 4 | Lu | outline |
-| 7 | before the exam | `Material/Slides/07_Wiederholung_Klausurvorbereitung.md` | Wiederholung und Klausurvorbereitung | 2 | Lu + Si | outline |
+| 7 | before the exam | no slide file, the session runs without slides | Wiederholung und Klausurvorbereitung | 2 | Lu + Si | - |
 
 Status values: outline, draft, review, done.
 
@@ -89,6 +89,5 @@ Further sources, referenced where they fit:
 
 - [ ] Exam: format, duration, aids, weighting, date (TODO markers in sessions 1 and 7). Session 7 is scheduled one or two weeks before it.
 - [x] Session 1 has too few pictures: done on branch `2027`. Picture or chart slides for the building blocks and the scaling basics, three short exercises and a closing map; the latency table no longer runs off the slide (its arrow line moved to the new chart slide)
-- [ ] Session 5 is a draft: review the slides, prune or extend, then set status to review
-- [ ] Session 5, "Kohäsion": the broken Prüffrage ("Wenn sich die x ändert") now reads "Wenn sich eine Regel ändert, zum Beispiel die Anmeldefrist"; confirm the wording
 - [ ] Session 6: pick the stack for the observability demo
+- [ ] Dates for the 2027 run: the slides and this file still carry the 2026 dates on purpose. Once the timetable is known, update session 1 ("Ablauf", "Vorlesungsinhalte"), and here the header, the schedule sentence and the session table

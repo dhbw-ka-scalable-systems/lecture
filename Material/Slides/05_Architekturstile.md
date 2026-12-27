@@ -82,7 +82,7 @@ rectangle "Technisch partitioniert" {
 - **Hoch**: Das Modul "Anmeldung" enthält alles, was eine Anmeldung ausmacht: Regeln, Plätze, Status
 - **Niedrig**: Ein Modul "Utils" mit Datumsformatierung, PDF-Export und Mailversand
 
-Prüffrage: Wenn sich eine Regel ändert, zum Beispiel die Anmeldefrist, wie viele Teile muss ich anfassen?
+Prüffrage: Wenn sich X ändert, was ändert sich mit?
 
 \rightarrow{} Faustregel: hohe Kohäsion innen, lose Kopplung außen
 
