@@ -23,8 +23,8 @@ Requires PowerShell 7 (`pwsh`, the script uses `ForEach-Object -Parallel`), pand
 ## How a slide file works
 
 - `#` is a section and produces a title slide (`section-titles: true`), `##` is one slide, `###` is a block heading inside a slide. Keep a slide at seven bullets or fewer; metropolis at 12pt overflows beyond that.
-- Every session file starts with the same frontmatter (copy `template_Slides.md`) and a time plan in an HTML comment: minutes per section against 180 content minutes for a 4-VE session (90 for session 7). Update the plan when content moves.
-- HTML comments are the author-note channel (`<!-- TODO(Lu): ... -->`); pandoc drops them from the PDF. Put a blank line before a comment so it does not attach to the preceding list.
+- Every session file starts with the same frontmatter (copy `template_Slides.md`). A time plan comment is not required (dropped in December 2026); a 4-VE session has 180 content minutes, session 7 has 90.
+- HTML comments are the author-note channel (`<!-- TODO(Lu): ... -->`); pandoc drops them from the PDF. Put a blank line before a comment so it does not attach to the preceding list. Keep comments inside a slide: a comment before the first heading, or between a `#` heading and its first `##` slide, is built as an empty frame.
 - Arrows are written as `\rightarrow{}`, as in the sibling lecture. Image paths are relative to the Markdown file (`rebase_relative_paths`), media lives in `Material/Slides/media/`. ```` ```plantuml ```` blocks are rendered by the filter.
 - The `author` field names the one lecturer who holds the session; only session 7 names both.
 
@@ -32,8 +32,8 @@ Requires PowerShell 7 (`pwsh`, the script uses `ForEach-Object -Parallel`), pand
 
 - Slide and note content is German with the English technical terms the field uses. README, `TODO.md`, comments and commit messages are English.
 - One file per session, numbered `NN_Topic.md` in session order. Each content session ends with a summary and a pointer to the next session. An "AI Engineering" section is optional and goes in where it fits the topic.
-- Exercises and worked examples are part of every content session, not an add-on. Two forms are established: short "Aufgabe" slides (5 minutes, alone then in pairs, as in sessions 2 and 4) and a large design task with the sequence Aufgabe, Ziel, Besprechung, "eine mögliche Lösung", "die Entscheidungen dahinter" (20 minutes, as in sessions 3 and 5). Budget them in the time plan on top of the slides; plan slides at roughly 2 minutes each.
-- A session carries a running example (Cal.com in 2 and 4, the Anmeldesystem in 3 and 5) and shows it in diagrams; a session without pictures is not finished. Prefer PlantUML blocks over images because they are versioned and rebuilt.
+- Exercises and worked examples are part of every content session, not an add-on. Two forms are established: short "Aufgabe" slides (5 minutes, alone then in pairs, as in sessions 2 and 4) and a large design task with the sequence Aufgabe, Ziel, Besprechung, "eine mögliche Lösung", "die Entscheidungen dahinter" (20 minutes, as in sessions 3 and 5). Budget them on top of the slides; plan slides at roughly 2 minutes each.
+- A session carries a running example (a growing webshop in 1, Cal.com in 2 and 4, the Anmeldesystem in 3 and 5) and shows it in diagrams; a session without pictures is not finished. Prefer PlantUML blocks over images because they are versioned and rebuilt. Data charts, which PlantUML cannot draw, come from a script per session (`tools/charts_NN.py`, Python standard library plus `rsvg-convert`): it writes `media/NN_<name>.svg` and `.pdf`, both are committed, and the slide includes the PDF. Change a chart in the script, run it, then build and look at the slide.
 - Framing of the whole lecture: the job market changes through AI, so juniors must do more than write code. Content is pitched at what juniors need in their first years; no session is a full course on its topic.
 - Each topic has one owning session; other sessions reference it as "(Vertiefung in Vorlesung N)" or "(Bezug Vorlesung N)". When moving content, fix these references and the cross-reference list in `TODO.md`.
 - The three module-handbook references on the "Literatur: Modulhandbuch" slide in session 1 are fixed; anything else is "weiterführende Literatur".

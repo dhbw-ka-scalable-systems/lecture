@@ -51,18 +51,20 @@ The outlines say where a topic is deepened later or was introduced before. Keep 
 - Session 1 is the map: its building-block catalog touches most later topics briefly (what, what for, cost, alternatives) and points to the owning session: data, replication, sharding, CAP/PACELC, ACID, NoSQL, 2PC/saga, TLS (2); unreliable networks, rate limiting, idempotency, backpressure, service mesh (4); API gateway, microservices, event-driven, gRPC, Conway's Law (5); API vs. self-hosting (3)
 - Session 2 previews outbox plus idempotency (4) and the data disintegrators/integrators trade-off; saga is not in session 2, session 5 introduces it. CQRS and event sourcing live in session 5 only, schema migrations in session 6 only.
 - Sessions 4 and 6 share SLOs, post-mortems, health checks and orchestration
-- Session 5 runs the Anmeldesystem from session 3 through all styles (modulith, microservices, event-driven, serverless) and reuses the ADR format in Aufgabe 3. It picks up what session 1 deferred to it: Monolith vs. Microservices, Kopplung/Kohäsion, API Gateway, Event-Driven, Conway's Law. It refers forward to session 6 for tracing and pipelines. It has no AI-engineering section.
+- Session 5 runs the Anmeldesystem from session 3 through all styles (modulith, microservices, event-driven, serverless) and reuses the ADR format in Aufgabe 3. Its "Beispiel" slides are hypothetical variants of that system ("Angenommen ..."). Aufgabe 2 lists "Wartelisten mit Nachrückern" and "Export ans Prüfungsamt" as new: the examples therefore use the Abmeldung, the Montagsliste and generic "Exporte" instead; the Warteliste still appears as an existing consumer, as it already did in the diagram "Das Anmeldesystem event-driven". The Saga example uses the webshop from session 1, the Pipes-and-Filters example the Fotodokumentation from session 3. It picks up what session 1 deferred to it: Monolith vs. Microservices, Kopplung/Kohäsion, API Gateway, Event-Driven, Conway's Law. It refers forward to session 6 for tracing and pipelines. It has no AI-engineering section.
 
 ## Conventions
 
 - One file per session, `NN_Topic.md`, German content with the English technical terms the field uses.
 - `#` is a section and gets a title slide, `##` is a slide, `###` is a block inside a slide. Keep a slide at seven bullets or fewer, the theme overflows beyond that.
-- Every session file starts with a time plan comment: minutes per section against 180 content minutes for 4 VE (8:30 to 11:45, the 15-minute break comes on top), 90 for session 7. Update it when content moves.
-- Author notes go into HTML comments (`<!-- TODO: ... -->`) after a blank line; pandoc drops them from the PDF.
+- No time plan comment in the session files (dropped 2026-12-26). A 4-VE session has 180 content minutes (8:30 to 11:45, the 15-minute break comes on top), session 7 has 90.
+- Author notes go into HTML comments (`<!-- TODO: ... -->`) after a blank line; pandoc drops them from the PDF. Keep them inside a slide: a comment before the first heading, or between a `#` heading and its first `##` slide, is built as an empty frame.
 - Frontmatter: copy `template_Slides.md`, set `title`, `topic` (`scalable_systems_1_N`) and `author`. The author is the one lecturer who holds the session; only session 7 names both.
 - Each lecturer introduces themselves in their first session: Silas in session 1, Lukas in session 2.
-- Exercises and worked examples are part of every content session. Short "Aufgabe" slides (5 minutes, alone then in pairs; sessions 2 and 4) and a large design task with the sequence Aufgabe, Ziel, Besprechung, "eine mögliche Lösung", "die Entscheidungen dahinter" (20 minutes; sessions 3 and 5). Budget them in the time plan on top of the slides, roughly 2 minutes per slide.
-- Each session carries a running example (Cal.com in 2 and 4, the Anmeldesystem in 3 and 5) and shows it in diagrams. Prefer PlantUML blocks over images.
+- Exercises and worked examples are part of every content session. Short "Aufgabe" slides (5 minutes, alone then in pairs; sessions 2 and 4) and a large design task with the sequence Aufgabe, Ziel, Besprechung, "eine mögliche Lösung", "die Entscheidungen dahinter" (20 minutes; sessions 3 and 5). Budget them on top of the slides, roughly 2 minutes per slide.
+- Each session carries a running example (a growing webshop in 1, Cal.com in 2 and 4, the Anmeldesystem in 3 and 5) and shows it in diagrams. Prefer PlantUML blocks over images.
+- Example first: a building block (session 1) or a style (session 5) is introduced with a concrete situation from the running example, then named as the answer, then priced. Session 1 puts a picture slide ("Baustein: problem") before each building-block slide; session 5 puts a "Beispiel: ..." slide with a question to the room before each style, and the style slide says in one line what it solves ("Löst: ..."). The table "Vom Problem zum Stil" in session 5 lists all pairs.
+- Data charts cannot be PlantUML: they are SVG plus PDF in `Material/Slides/media/` with the session number as prefix (`01_*`, `06_*`) and are included as PDF. Session 1 generates them with `python3 tools/charts_01.py` (standard library plus `rsvg-convert`; an unchanged chart is left untouched); both files are committed. Curves come from the formulas and numbers on the slides; a schematic chart says so in the figure.
 - Sessions 1 to 4 have been held and are the pattern for structure, density and exercises.
 - Images and diagrams go to `Material/Slides/media/`; PlantUML code blocks are rendered by the `pandoc-plantuml` filter.
 - Build: `./build.ps1 <file>` for one file, `./build.ps1` for everything. CI builds on every push and creates a release on the default branch.
@@ -86,6 +88,7 @@ Further sources, referenced where they fit:
 ## Open
 
 - [ ] Exam: format, duration, aids, weighting, date (TODO markers in sessions 1 and 7). Session 7 is scheduled one or two weeks before it.
-- [ ] Session 1 has too few pictures: add diagrams or charts to the building-block slides (load balancer, CDN, caching, DNS, APIs, queues) for the next run; latency table still open
+- [x] Session 1 has too few pictures: done on branch `2027`. Picture or chart slides for the building blocks and the scaling basics, three short exercises and a closing map; the latency table no longer runs off the slide (its arrow line moved to the new chart slide)
 - [ ] Session 5 is a draft: review the slides, prune or extend, then set status to review
+- [ ] Session 5, "Kohäsion": the broken Prüffrage ("Wenn sich die x ändert") now reads "Wenn sich eine Regel ändert, zum Beispiel die Anmeldefrist"; confirm the wording
 - [ ] Session 6: pick the stack for the observability demo
