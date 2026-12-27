@@ -65,7 +65,7 @@ rectangle "Technisch partitioniert" {
 
 ## Kopplung
 
-> Wie viel muss sich an A ändern, wenn B sich ändert
+> Wie viel muss sich an A ändern, wenn B sich ändert?
 > Was passiert mit A, wenn B ausfällt?
 
 - **Code:** A importiert B und kennt dessen Datenstrukturen
@@ -82,7 +82,7 @@ rectangle "Technisch partitioniert" {
 - **Hoch**: Das Modul "Anmeldung" enthält alles, was eine Anmeldung ausmacht: Regeln, Plätze, Status
 - **Niedrig**: Ein Modul "Utils" mit Datumsformatierung, PDF-Export und Mailversand
 
-Prüffrage: Wenn sich die x ändert, wie viele Teile muss ich anfassen?
+Prüffrage: Wenn sich eine Regel ändert, zum Beispiel die Anmeldefrist, wie viele Teile muss ich anfassen?
 
 \rightarrow{} Faustregel: hohe Kohäsion innen, lose Kopplung außen
 
@@ -122,13 +122,11 @@ P -right-> M : at-least-once
 **Ziel**: eine Kopplung finden, die ihr auflösen würdet, mit Begründung
 
 <!-- Erwartung: API-DB zeitlich und über Daten gekoppelt (gewollt, Transaktion); API-Mail über Outbox zeitlich entkoppelt (gewollt);
-API-Cache zeitlich gekoppelt, aber degradierbar; alles ein Deployment. Stoeren wuerde beim Wachsen: alles in einem Prozess, ein Release. -->
+API-Cache zeitlich gekoppelt, aber degradierbar; alles ein Deployment. Stören würde beim Wachsen: alles in einem Prozess, ein Release. -->
 
 ## Bewertungsmaßstab
 
-Wieder die Qualitätsattribute aus Vorlesung 3...
-
-zum Beispiel:
+Wieder die Qualitätsattribute aus Vorlesung 3, zum Beispiel:
 
 - Skalierbarkeit und Elastizität, Fehlertoleranz
 - Deployability: Wie schnell und wie risikoarm kommt eine Änderung in Produktion?
@@ -139,6 +137,8 @@ zum Beispiel:
 
 ## Der Monolith
 
+Beispiel Anmeldesystem aus Vorlesung 3: n Instanzen desselben Builds und eine Datenbank \rightarrow{} ein Monolith
+
 - Eine deploybare Einheit: ein Prozess, ein Build, ein Release
   - Monolith ist ein Deployment-Begriff, kein Urteil über die innere Struktur
 - Meist eine Datenbank
@@ -148,14 +148,28 @@ zum Beispiel:
 
 \rightarrow{} Die meisten Systeme, in die ihr einsteigt, sind Monolithen, und das ist oft richtig so
 
+## Beispiel: Die Anmeldefrist steht an drei Stellen
+
+Angenommen, das Anmeldesystem wurde schnell gebaut, ohne feste Struktur:
+
+- Der Controller prüft die Anmeldefrist, bevor er die Anmeldung speichert
+- Die Montagsliste fürs Prüfungsamt filtert in ihrer SQL-Abfrage noch einmal nach der Frist
+- Das Mail-Template nennt die Frist als festen Text
+
+Neue Anforderung: Nachmeldungen sind bis drei Tage nach Fristende erlaubt
+
+**Frage:** Woher wisst ihr, dass es nur diese drei Stellen sind, und wo sollte die Regel stehen?
+
+<!-- Erwartung: Niemand weiß es sicher, mindestens eine Stelle wird vergessen, weil die Regel keinen festen Ort hat. Überleitung: Schichten geben ihr einen, die Business-Schicht. Begriff: Die Anmeldefrist ist die Zeit, in der man sich anmelden kann; der Stichtag aus Vorlesung 3 ist der Tag, an dem die Anmeldung öffnet. -->
+
 ## Schichtenarchitektur (Layered)
 
-```{.plantuml height=62%}
+```{.plantuml height=56%}
 @startuml
 skinparam defaultFontSize 15
 skinparam ranksep 18
 rectangle "Presentation\nController, Views, REST-Endpunkte" as P
-rectangle "Business\nFachregeln: Platzvergabe, Stichtage, Mandanten" as B
+rectangle "Business\nFachregeln: Platzvergabe, Anmeldefrist, Mandanten" as B
 rectangle "Persistence\nRepositories, SQL" as D
 database "Datenbank" as DB
 P --> B
@@ -168,6 +182,8 @@ end note
 @enduml
 ```
 
+**Löst:** Fachregeln haben einen festen Ort, die Business-Schicht; Controller, Montagsliste und Mail fragen dort nach
+
 ## Schichten: Spielregeln
 
 - **Geschlossene Schichten** (Standard): Jede Anfrage durchläuft alle Schichten
@@ -177,7 +193,7 @@ end note
 
 ## Schichten: Stärken und Schwächen
 
-**Stärken:** einfach zu verstehen, schnell gestartet, jedes Framework unterstützt es
+**Stärken:** einfach zu verstehen, schnell gestartet, jedes Framework unterstützt es\
 \rightarrow{} Gut für kleine Teams, erste Versionen und Domänen, die noch nicht verstanden sind
 
 **Schwächen:** technisch partitioniert: Ein Feature berührt alle Schichten
@@ -186,12 +202,26 @@ end note
 - Skalierung und Deployment nur als Ganzes
 - Mit der Zeit wachsen Querverbindungen, aus Schichten wird ein Big Ball of Mud
 
+## Beispiel: Die Abmeldung kommt dazu
+
+Angenommen, das Anmeldesystem ist ein zwei Jahre alter Schichten-Monolith. Neu: Abmeldung mit Platzfreigabe, dafür bekommt die Tabelle `anmeldung` einen Status
+
+- Der Mail-Service liest `anmeldung` direkt und verschickt Erinnerungen
+- Die Statistik macht Joins über alle Tabellen und zählt belegte Plätze
+- Der Kurs-Service ruft interne Methoden der Anmeldung auf
+
+**Frage:** Was geht kaputt, ohne dass Compiler oder Tests es melden?
+
+<!-- Erwartung: Erinnerungen gehen auch an Abgemeldete, die Statistik zählt freie Plätze als belegt, und niemand kann sicher sagen, was noch betroffen ist. Überleitung: Der Zustand hat einen Namen (Big Ball of Mud), die Antwort ist der Modulith: fachliche Module mit durchgesetzten Grenzen. -->
+
 ## Big Ball of Mud
+
+Der Zustand aus dem Beispiel hat einen Namen
 
 Kein erkennbarer Stil: Jeder Teil kennt jeden, Daten werden überall geändert
 
 - Entsteht nicht durch Absicht, sondern durch tausend kleine Abkürzungen unter Zeitdruck
-- Das Problem sind das Fehlen durchgesetzter Grenzen
+- Das Problem ist das Fehlen durchgesetzter Grenzen
 
 > Gilt auch für KI-generierten Code: Ohne Regeln nimmt das Werkzeug jede Abkürzung, die der Code erlaubt
 
@@ -203,12 +233,14 @@ Fachliche Module mit klaren öffentlichen Schnittstellen, ein Deployment
 - Eine Datenbank, aber ein Schema je Modul; Zugriff nur über das besitzende Modul
 - Module reden über Schnittstellen oder In-Process-Events, nicht über Datenbank-Joins
 
+**Löst:** Die Abmeldung bleibt im Modul Anmeldung, solange dessen API stabil bleibt; die anderen hängen an der API, nicht an den Tabellen
+
 ## Modulith: Grenzen durchsetzen
 
 Grenzen, die nur in der Doku stehen, erodieren beim ersten Zeitdruck
 
 - **Compiler und Build**: getrennte Packages oder Projekte, Sichtbarkeiten (`internal`, package-private)
-- **Architekturtests**: ArchUnit prüft "Anmeldung greift nicht auf Benachrichtigung.intern zu" im CI
+- **Architekturtests**: ArchUnit prüft "Anmeldung greift nicht auf Benachrichtigung.intern zu" in der CI
 - **Reviews**: "Warum braucht dieses Modul jenes?"
 - **Nutzen**: Grenzen, die später Service-Grenzen werden können, ohne heute den Preis des Netzwerks zu zahlen
 
@@ -241,9 +273,22 @@ N --> M : Outbox, at-least-once
 @enduml
 ```
 
+## Beispiel: die Platzvergabe testen
+
+Die Regeln stehen jetzt an einem Ort, in der Business-Schicht des Moduls Anmeldung:
+
+- Die Business-Schicht ruft das PostgreSQL-Repository direkt auf
+- Ein Test der Platzvergabe braucht deshalb eine laufende Datenbank
+- Der Testlauf dauert Minuten, also wird nicht jede Regel getestet
+- Nebenbei: Der Mail-Dienst soll gewechselt werden
+
+**Frage:** Was muss sich ändern, damit "Kurs voll, Anmeldung abgelehnt" in Millisekunden testbar ist?
+
+<!-- Erwartung: Die Entscheidung darf die Datenbank nicht kennen; im Test steht an deren Stelle eine Attrappe. Überleitung: Ports and Adapters. Der Unterschied zu Schichten ist die Richtung der Abhängigkeit: Der Fachkern definiert die Ports, die Technik hängt an ihm, nicht umgekehrt. Rückfrage "Plätze per Constraint?": Der Constraint sichert gleichzeitige Anmeldungen ab und braucht einen Integrationstest; Entscheidung und Meldung stehen im Fachkern und sind ohne Datenbank testbar. -->
+
 ## Ports and Adapters (Hexagonal)
 
-```{.plantuml height=60%}
+```{.plantuml height=49%}
 @startuml
 left to right direction
 skinparam defaultFontSize 15
@@ -268,6 +313,8 @@ H --> M : Port "Benachrichtigen"
 
 Fachlichkeit innen, Technik außen \rightarrow{} testbar ohne Infrastruktur, Technik austauschbar
 
+**Löst:** Die Platzvergabe läuft im Test gegen das In-Memory-Repository; ein neuer Mail-Dienst heißt neuer Adapter
+
 ## Grenzen des Monolithen
 
 - **Deployment:** Jedes Release enthält alles \rightarrow{} ein Fehler in der Statistik blockiert das Anmelde-Feature
@@ -275,6 +322,10 @@ Fachlichkeit innen, Technik außen \rightarrow{} testbar ohne Infrastruktur, Tec
 - **Last:** Alle Teile skalieren gemeinsam, auch wenn nur die Anmeldung Last hat
 - **Technologie:** eine Sprache, eine Laufzeit, ein Upgrade-Zyklus
 - **Fehlerisolation:** Ein Speicherleck legt alles lahm
+
+**Frage:** Mehrere Teams, Stichtag in zwei Wochen: Welche Grenze trifft das Anmeldesystem zuerst, und was müsste getrennt laufen?
+
+<!-- Erwartung: Release und Last der Anmeldung getrennt vom Rest. Überleitung: Das geht nur über Verteilung, und die hat einen Preis (nächste Folie); der kleinste Schritt ist service-basiert. -->
 
 # Verteilte Stile
 
@@ -289,7 +340,7 @@ Fachlichkeit innen, Technik außen \rightarrow{} testbar ohne Infrastruktur, Tec
 
 ## Service-basierte Architektur
 
-```{.plantuml height=55%}
+```{.plantuml height=44%}
 @startuml
 left to right direction
 skinparam defaultFontSize 15
@@ -314,6 +365,8 @@ R --> DB
 - Wenige, grobe fachliche Services, getrennt deploybar, meist mit gemeinsamer Datenbank
 - Der pragmatische Mittelweg zwischen Modulith und Microservices
 
+**Löst:** Anmeldung allein ausliefern und skalieren; ein Absturz im Reporting bleibt dort
+
 ## Service-basiert: Stärken und Schwächen
 
 **Stärken:** Deployment und Skalierung je Service, ohne Daten zu verteilen; Transaktionen bleiben möglich
@@ -326,9 +379,21 @@ R --> DB
 - Die Last aller Services bündelt sich auf einer Datenbank
 - Oft die bessere Wahl als Microservices, wird aber selten so genannt
 
+## Beispiel: eine Spalte, drei Services
+
+Angenommen, das Anmeldesystem läuft service-basiert: drei Teams, eine gemeinsame Datenbank
+
+- Anmeldung und Reporting lesen die Tabelle `kurs` direkt, weil das schneller ging als ein API-Aufruf
+- Das Team der Kursverwaltung benennt `kurs.name` in `kurs.titel` um \rightarrow{} beide fallen in Produktion aus
+- Seitdem braucht jede Schemaänderung einen Termin mit allen Teams
+
+**Frage:** Wem gehört die Tabelle `kurs`, und was hindert die anderen daran, trotzdem direkt zu lesen?
+
+<!-- Erwartung: genau einem Service, und bisher hindert sie nichts. Eine Regel allein erodiert (siehe "Modulith: Grenzen durchsetzen"); Rechte je Schema sind der kleine Schritt, eine eigene Datenbank je Service erzwingt es. Überleitung: Datenhoheit plus ein Team je Service, das sind Microservices; der Preis folgt. -->
+
 ## Microservices
 
-```{.plantuml height=60%}
+```{.plantuml height=50%}
 @startuml
 left to right direction
 skinparam defaultFontSize 15
@@ -355,10 +420,10 @@ Q ..> SC
 @enduml
 ```
 
-- Viele kleine Services
-- jeder mit eigenen Daten,
-- unabhängig deploybar,
-- meist ein Team je Service
+- Viele kleine Services, jeder mit eigenen Daten
+- Unabhängig deploybar, meist ein Team je Service
+
+**Löst:** `kurs` liegt in der Datenbank des Kursdienstes (bisher Kursverwaltung), kein anderer Service kommt heran; alle anderen fragen seine API oder hören auf Events
 
 ## Microservices: Prinzipien
 
@@ -377,21 +442,34 @@ Q ..> SC
 **Asynchron**: Nachrichten und Ereignisse über einen Broker; entkoppelt, aber Eventual Consistency
 \rightarrow{} asynchron für Tatsachen ("Anmeldung bestätigt")
 
-> Ist nach Außen ein System, z. B. durch API Gateway
+> Nach außen ein System, z. B. durch ein API Gateway
+
+## Beispiel: bezahlt, aber nicht lieferbar
+
+Der Webshop aus Vorlesung 1, hier als drei Services mit je eigener Datenbank:
+
+1. Bestellung: Bestellung angelegt
+2. Zahlung: Betrag abgebucht
+3. Lager: Artikel nicht lieferbar
+
+Es gibt keine gemeinsame Transaktion, also auch kein gemeinsames Rollback
+
+**Frage:** Wer macht was rückgängig, und wer erfährt überhaupt, dass etwas schiefging?
+
+<!-- Erwartung: Zahlung erstatten, Bestellung stornieren; entweder steuert das ein Koordinator, oder jeder Service reagiert auf Ereignisse. Überleitung: Die nächste Folie nennt das Muster (Saga, Kompensation), die übernächste zeigt beide Varianten. -->
 
 ## Microservices: Daten
 
 - **Keine gemeinsame Datenbank**: API-Aufrufe oder lokale Kopien
 - **Transaktionen** über Services: kein 2PC, sondern Saga (Transaktionssicherheit durch Kompensation)
-- **Datenduplikation** Der Anmeldedienst speichert Kurs-ID und Kursname, nicht den ganzen Kurs
+- **Datenduplikation**: Der Anmeldedienst speichert Kurs-ID und Kursname, nicht den ganzen Kurs
 - **Eventual Consistency**: Daten sind (kurz) inkonsistent
 
 ## Saga (Entwurfsmuster): Orchestrierung vs. Choreografie
 
-```{.plantuml height=62%}
+```{.plantuml height=47%}
 @startuml
-left to right direction
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam ranksep 25
 skinparam nodesep 10
 rectangle "Choreografie" {
@@ -419,6 +497,8 @@ rectangle "Orchestrierung" {
 @enduml
 ```
 
+**Löst:** Lokale Transaktion je Service; bei einem Fehler Kompensation statt Rollback: Zahlung erstatten (im Bild), Bestellung stornieren
+
 - Orchestrierung: Ablauf an einer Stelle, Koordinator koppelt
 - Choreografie: entkoppelt, Ablauf nirgends sichtbar
 
@@ -427,7 +507,7 @@ rectangle "Orchestrierung" {
 - **Verteilte Komplexität**: Netzwerk, Teilausfälle, Debugging über Service-Grenzen, Versionierung von Schnittstellen
 - **Betrieb**: Pipeline, Monitoring, Secrets, Security je Service
 - **Organisation**: braucht Teams, die Services besitzen
-- Risiko eines **Verteilten Monoliths**: viele Services, die nur gemeinsam deploybar sind: alle Nachteile, kein Vorteil
+- Risiko eines **verteilten Monolithen**: viele Services, die nur gemeinsam deploybar sind \rightarrow{} alle Nachteile, kein Vorteil
 
 > Wann nicht: kleines Team, unklare Domäne, Start eines Produkts, keine Betriebserfahrung
 
@@ -473,6 +553,18 @@ N --> M
 
 \rightarrow{} Prüfsatz: "Wir brauchen unabhängiges Deployment von X, weil ..."
 
+## Beispiel: ein neuer Schritt im Foto-Upload
+
+Fotodokumentation aus Vorlesung 3. Angenommen, die erste Version ist eine Funktion `fotoVerarbeiten()`:
+
+- Sie prüft auf Schadsoftware, verkleinert, erkennt Text und schreibt in den Suchindex
+- Neu gewünscht: Gesichter verpixeln, auch in der Vorschau
+- Die Texterkennung ist langsam: Um 17 Uhr stauen sich die Fotos
+
+**Frage:** Wie baut ihr das, damit der nächste neue Schritt kein Umbau wird?
+
+<!-- Erwartung: Schritte trennen, jeder mit klarer Ein- und Ausgabe, langsame Schritte mehrfach. Überleitung: Pipes and Filters. Kurz halten, eine Minute als Zuruf; die Diskussionszeit gehört dem Anmelde-Beispiel danach. Hinweis: Die Lösung aus Vorlesung 3 trennt die Schritte schon, das Beispiel zeigt die naive erste Version. -->
+
 ## Pipes and Filters
 
 ```{.plantuml height=28%}
@@ -481,26 +573,56 @@ left to right direction
 skinparam defaultFontSize 15
 skinparam nodesep 10
 [Upload] as U
-[Verkleinern] as R
 [Virenscan] as V
+[Verkleinern] as R
 [Texterkennung] as O
 database "Suchindex" as I
-U --> R : Foto
-R --> V : Foto + Vorschau
-V --> O : geprüft
+U --> V : Foto
+V --> R : geprüft
+R --> O : Foto + Vorschau
 O --> I : Text
 @enduml
 ```
 
 Daten fließen durch eine Kette **unabhängiger** Schritte; jeder Filter kennt nur seine Ein- und Ausgabe
 
+**Löst:** Verpixeln wird ein neuer Filter direkt nach dem Virenscan; die Texterkennung läuft mehrfach parallel
+
 - **Stärken**: Schritte austauschen, umordnen, parallel ausführen
 - **Schwächen**: Zustand und Fehlerbehandlung über Schritte hinweg
 - Heute meist als Teil einer Datenpipeline oder eines Event-Driven-Systems
 
+## Beispiel: Was passiert nach der Anmeldung?
+
+```{.plantuml height=46%}
+@startuml
+left to right direction
+skinparam defaultFontSize 15
+skinparam ranksep 45
+skinparam nodesep 10
+actor "Studierende" as S
+[Anmeldung\nanmelden()\n1. Platz vergeben] as A
+cloud "Mail-Dienst" as M
+[Warteliste] as W
+[Statistik] as ST
+[Export Prüfungsamt] as E
+S --> A : anmelden,\nwartet auf alles
+A --> M : 2. Mail senden
+A --> W : 3. Warteliste aktualisieren
+A --> ST : 4. zählen
+A ..> E : 5. neu gewünscht
+@enduml
+```
+
+Angenommen, `anmelden()` ruft alles selbst auf: Jede neue Reaktion ändert den Kern; hängt der Mail-Dienst, hängt auch die Anmeldung
+
+**Frage:** Worauf davon müssen Studierende warten?
+
+<!-- Erwartung: nur die Platzvergabe, alles andere ist eine Reaktion auf die Tatsache "Anmeldung bestätigt". Überleitung: Ereignis veröffentlichen statt Empfänger aufrufen. Hinweis: In der Lösung aus Vorlesung 3 ist die Mail schon über die Outbox entkoppelt, das Beispiel zeigt die naive Variante. -->
+
 ## Event-Driven Architecture (EDA)
 
-```{.plantuml height=45%}
+```{.plantuml height=40%}
 @startuml
 left to right direction
 skinparam defaultFontSize 15
@@ -525,6 +647,8 @@ Ereignisse statt Aufrufe: "Anmeldung bestätigt" statt "schick eine Mail"
 
 \rightarrow{} Neue Funktion heißt neuer Konsument, ohne den Produzenten anzufassen
 
+**Löst:** Die Anmeldung vergibt den Platz, veröffentlicht "Anmeldung bestätigt" und antwortet sofort; der Export wird ein neuer Konsument
+
 ## EDA: Events, Commands, Queues, Topics
 
 **Event:** Es ist etwas passiert; Vergangenheitsform, viele Empfänger, keine Antwort erwartet
@@ -544,16 +668,16 @@ Ereignisse statt Aufrufe: "Anmeldung bestätigt" statt "schick eine Mail"
 
 **Schwächen:**
 
-- Der Gesamtablauf steht nicht sequentiell keinem Code
+- Der Gesamtablauf steht nirgends sequenziell im Code
 - Reihenfolge, Duplikate, verlorene Events, Weiterentwicklung der Event-Formate
 - Debugging
 
 ## Das Anmeldesystem event-driven
 
-```{.plantuml height=68%}
+```{.plantuml height=62%}
 @startuml
-skinparam defaultFontSize 15
-skinparam ranksep 24
+skinparam defaultFontSize 20
+skinparam ranksep 14
 skinparam nodesep 20
 actor "Studierende" as S
 rectangle "Kern: synchron, transaktional" {
@@ -579,9 +703,21 @@ T ..> E : neu, Kern unverändert
 
 Die Platzvergabe bleibt eine Frage mit sofortiger Antwort; alles danach ist Reaktion auf eine Tatsache
 
-## Serverless und Functions as a Service
+## Beispiel: wenige Minuten Arbeit am Tag
 
-```{.plantuml height=60%}
+Angenommen, Mailversand und Exporte laufen auf zwei eigenen Servern:
+
+- An normalen Tagen arbeiten beide zusammen nur wenige Minuten
+- Am Stichtag fällt in kurzer Zeit sehr viel an
+- Die Server laufen trotzdem rund um die Uhr: bezahlt, gepatcht, überwacht
+
+**Frage:** Wofür zahlen wir in der übrigen Zeit, und bei welchen Teilen des Anmeldesystems wartet niemand auf das Ergebnis?
+
+<!-- Erwartung: für Leerlauf und Betrieb; auf Mail und Export wartet niemand, eine Startverzögerung stört dort nicht. Die Platzvergabe hat dieselbe Lastkurve, aber dort wartet jemand auf die Antwort (Kaltstart, Datenbankverbindungen: Vorlesung 6). Überleitung: Laufzeit an den Anbieter abgeben und pro Aufruf zahlen, das ist Serverless, und meist nur für Teile des Systems. Grenzen und Kostenrechnung kommen in Vorlesung 6. -->
+
+## Serverless und Function as a Service (FaaS)
+
+```{.plantuml height=36%}
 @startuml
 left to right direction
 skinparam defaultFontSize 15
@@ -610,12 +746,34 @@ F3 --> M
 @enduml
 ```
 
-Der Cloud-Anbieter betreibt die Laufzeit
+Der Cloud-Anbieter betreibt die Laufzeit; im Bild das ganze System als Functions
+
+**Löst:** Mailversand und Exporte als Functions: Sie laufen nur bei Aufruf oder Ereignis
 
 - Verantwortung für Skalierung weitergeben, dafür Bezahlung pro Aufruf
-- Mischung ist üblich, selten das ganze System: z. B. für Mailversand und Exporte
+- Mischung ist üblich, selten das ganze System: z. B. für Mailversand und Exporte, auf die niemand wartet
 
 # Stile vergleichen und wählen
+
+## Vom Problem zum Stil
+
+\footnotesize
+
+| Problem                         | Stil               | Löst es durch                                   |
+| :------------------------------ | :----------------- | :---------------------------------------------- |
+| Anmeldefrist an drei Stellen    | Schichten          | fester Ort für Fachregeln                       |
+| Abmeldung stört Mail, Statistik | Modular Monolith   | fachliche Module, durchgesetzte Grenzen         |
+| Regel nur mit Datenbank testbar | Ports and Adapters | Fachkern ohne Technik, Adapter außen            |
+| Ein Release, eine Last für alle | Service-basiert    | Release, Skalierung, Fehlerisolation je Service |
+| Spalte umbenannt, zwei Ausfälle | Microservices      | Datenhoheit, ein Team je Service                |
+| Bezahlt, aber nicht lieferbar   | Saga (Muster)      | lokale Transaktionen, Kompensation              |
+| Neuer Schritt heißt Umbau       | Pipes and Filters  | Kette unabhängiger Schritte                     |
+| Anmeldung ruft alles selbst auf | Event-Driven       | Ereignisse statt Aufrufe                        |
+| Server fast nur im Leerlauf     | Serverless         | Anbieter betreibt, Zahlung pro Aufruf           |
+
+\normalsize
+
+<!-- Vor der Tabelle abrufen lassen: "Welche Beispiele hatten wir, und welcher Stil hat welches gelöst?" Zwei Minuten zu zweit, erst dann die Folie zeigen. Überleitung zu "Vergleich": Jede dieser Lösungen hat einen Preis. -->
 
 ## Vergleich
 
@@ -634,25 +792,25 @@ Der Cloud-Anbieter betreibt die Laufzeit
 
 ## Erste Woche in einem neuen Projekt: den Stil erkennen
 
-- Wie viele Dinge werden deployt? ein Artefakt oder viele mit eigener Pipeline?
+- Wie viele Dinge werden deployt: ein Artefakt oder viele mit eigener Pipeline?
 - Wie viele Datenbanken, und wer schreibt in welche Tabelle?
 - Wie reden die Teile: Methodenaufruf, HTTP, Nachrichten?
 - Wie sind Packages und Repos geschnitten: Controller/Service/Repository oder Kurse/Anmeldung/Mail?
 
 ## Wo sollte ein System geschnitten werden?
 
-**Nach Fachlichkeit Schneiden**, nicht nach Technik!
+**Nach Fachlichkeit schneiden**, nicht nach Technik!
 
 **Bounded Context**: Wo wechselt die Bedeutung eines Begriffs? "Kurs" im Katalog (Beschreibung), in der Anmeldung (Plätze), im Prüfungsamt (Note)
 
-\rightarrow{} Was sich gemeinsam ändert, gehört zusammen
+\rightarrow{} Was sich gemeinsam ändert, gehört zusammen\
 \rightarrow{} Was anders skaliert oder anders oft released wird, darf getrennt sein
 
-> Ein falscher Schnitt lässt sich im Modulith günstig korrigieren, zwischen Services ist die Korrekturteuer
+> Ein falscher Schnitt lässt sich im Modulith günstig korrigieren, zwischen Services ist die Korrektur teuer
 
 ## Stil wählen: Kontextfaktoren
 
-Auswahl eines Stils anahnd von
+Auswahl eines Stils anhand von
 
 - **Team:** Größe, Anzahl Teams, Betriebserfahrung, Plattform vorhanden?
 - **Domäne:** verstanden oder noch in Bewegung? Sind die Grenzen klar?
@@ -685,10 +843,13 @@ Auswahl eines Stils anahnd von
 
 - Hat jemand den Modulith behalten? Mit welcher Begründung?
 - Welcher Teil wurde zuerst herausgelöst, und warum?
-- Wo ist die Platzvergabe, und woher kommt die transaktionssicherheit?
+- Wo ist die Platzvergabe, und woher kommt die Transaktionssicherheit?
 - Wie kommt das Prüfungsamt an seine Daten: Aufruf, Event, Replikation, eigener Service?
 - Was hat "eigenes Rechenzentrum" geändert: den Stil, das Deployment oder nur die Konfiguration?
+- Welche Sätze der Aufgabe kennt ihr als Beispiel von heute, und welcher Stil gehörte dazu?
 - Was hat die KI vorgeschlagen, und wo habt ihr widersprochen?
+
+<!-- Erwartung zur vorletzten Frage: "Releases blockieren sich, Testlauf 50 Minuten" = Grenzen des Monolithen (service-basiert); "Export ans Prüfungsamt", Benachrichtigung und "Spitze am Stichtag" = "Was passiert nach der Anmeldung?" (Event-Konsumenten, entkoppelt und am Stichtag unkritisch); die Warteliste gibt es im Bild "event-driven" schon, neu sind in der Aufgabe die Nachrücker; "eigenes, auditierbares System" = Datenhoheit aus "eine Spalte, drei Services". Dazu die Folie "Vom Problem zum Stil" zeigen. -->
 
 ## Aufgabe 2: eine mögliche Lösung
 
@@ -751,7 +912,8 @@ N --> M
 - Ein Stil ist die Antwort auf vier Fragen: Schnitt, Deployment, Daten, Kommunikation
 - Stile werden nach Qualitätsattributen bewertet
 - Modular Monolith als Standardstart
-- Nicht notwendige Verteilung kostet mehr als sie bringt
+- Jeder andere Stil antwortet auf ein konkretes Problem: vom Standard erst abweichen, wenn das Problem benannt ist
+- Nicht notwendige Verteilung kostet mehr, als sie bringt
   - Unabhängigkeit kann für Komplexität sorgen
   - Entkopplung kann für Unübersichtlichkeit sorgen
 
