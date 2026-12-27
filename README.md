@@ -14,6 +14,7 @@ Each session is four lecture units of slides with a running example, diagrams an
 
 - `Material/Slides/NN_Topic.md`: one file per session, built to beamer slides
 - `Material/Notes/`: notes, built to plain PDFs
+- `tools/charts_NN.py`: generates the data charts of session NN into `Material/Slides/media/` (run by hand, output is committed)
 - `TODO.md`: session plan, conventions and open points
 - `template_Slides.md`, `template_Notes.md`: starting points for new files
 

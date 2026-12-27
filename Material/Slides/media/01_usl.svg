@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc" lang="de">
+  <title id="title">Speedup über Knoten: linear, Amdahl und Universal Scalability Law</title>
+  <desc id="desc">Speedup über der Anzahl Knoten von 1 bis 100. Die ideale Linie steigt linear. Amdahl mit 5 Prozent seriellem Anteil (Contention) flacht ab, erreicht 16,8 bei 100 Knoten und hat die Grenze 20. Das Universal Scalability Law mit zusätzlichem Coherency-Koeffizienten 0,005 erreicht sein Maximum von rund 5,5 bei rund 14 Knoten und sinkt danach: 5,3 bei 10 Knoten, 4,4 bei 30 Knoten, 1,8 bei 100 Knoten.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="110.0" y1="372.9" x2="850.0" y2="372.9" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <text x="96.0" y="381.9" font-size="28" fill="#666666" text-anchor="end">5</text>
+    <line x1="110.0" y1="283.8" x2="850.0" y2="283.8" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <text x="96.0" y="292.8" font-size="28" fill="#666666" text-anchor="end">10</text>
+    <line x1="110.0" y1="194.7" x2="850.0" y2="194.7" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <text x="96.0" y="203.7" font-size="28" fill="#666666" text-anchor="end">15</text>
+    <line x1="110.0" y1="105.6" x2="850.0" y2="105.6" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <text x="96.0" y="114.6" font-size="28" fill="#666666" text-anchor="end">20</text>
+    <text x="96.0" y="471.0" font-size="28" fill="#666666" text-anchor="end">0</text>
+    <line x1="110.0" y1="462.0" x2="850.0" y2="462.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="110.0" y1="462.0" x2="110.0" y2="70.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="850.0" y="540.0" font-size="30" fill="#666666" text-anchor="end">Anzahl Knoten</text>
+    <text x="110.0" y="48.0" font-size="30" fill="#666666">Speedup (Durchsatz als Vielfaches eines Knotens)</text>
+    <line x1="110.0" y1="462.0" x2="110.0" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="110.0" y="498.0" font-size="28" fill="#666666" text-anchor="middle">1</text>
+    <line x1="252.0" y1="462.0" x2="252.0" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="252.0" y="498.0" font-size="28" fill="#666666" text-anchor="middle">20</text>
+    <line x1="401.5" y1="462.0" x2="401.5" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="401.5" y="498.0" font-size="28" fill="#666666" text-anchor="middle">40</text>
+    <line x1="551.0" y1="462.0" x2="551.0" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="551.0" y="498.0" font-size="28" fill="#666666" text-anchor="middle">60</text>
+    <line x1="700.5" y1="462.0" x2="700.5" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="700.5" y="498.0" font-size="28" fill="#666666" text-anchor="middle">80</text>
+    <line x1="850.0" y1="462.0" x2="850.0" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="850.0" y="498.0" font-size="28" fill="#666666" text-anchor="middle">100</text>
+    <path d="M110.0 444.2 L267.0 70.0" fill="none" stroke="#666666" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 8"/>
+    <path d="M110.0 444.2 L117.5 428.1 L124.9 413.4 L132.4 400.0 L139.9 387.8 L147.4 376.5 L154.8 366.1 L162.3 356.4 L169.8 347.5 L177.3 339.1 L184.7 331.3 L192.2 324.1 L199.7 317.2 L207.2 310.8 L214.6 304.8 L222.1 299.1 L229.6 293.7 L237.1 288.6 L244.5 283.8 L252.0 279.2 L259.5 274.9 L267.0 270.8 L274.4 266.8 L281.9 263.1 L289.4 259.5 L296.9 256.1 L304.3 252.8 L311.8 249.7 L319.3 246.7 L326.8 243.8 L334.2 241.1 L341.7 238.4 L349.2 235.8 L356.7 233.4 L364.1 231.0 L371.6 228.7 L379.1 226.5 L386.6 224.4 L394.0 222.4 L401.5 220.4 L409.0 218.5 L416.5 216.6 L423.9 214.8 L431.4 213.1 L438.9 211.4 L446.4 209.8 L453.8 208.2 L461.3 206.7 L468.8 205.2 L476.3 203.8 L483.7 202.4 L491.2 201.0 L498.7 199.7 L506.2 198.4 L513.6 197.1 L521.1 195.9 L528.6 194.7 L536.1 193.6 L543.5 192.4 L551.0 191.3 L558.5 190.3 L566.0 189.2 L573.4 188.2 L580.9 187.2 L588.4 186.2 L595.9 185.3 L603.3 184.4 L610.8 183.5 L618.3 182.6 L625.8 181.7 L633.2 180.9 L640.7 180.0 L648.2 179.2 L655.7 178.4 L663.1 177.7 L670.6 176.9 L678.1 176.2 L685.6 175.4 L693.0 174.7 L700.5 174.0 L708.0 173.3 L715.5 172.7 L722.9 172.0 L730.4 171.4 L737.9 170.7 L745.4 170.1 L752.8 169.5 L760.3 168.9 L767.8 168.3 L775.3 167.8 L782.7 167.2 L790.2 166.6 L797.7 166.1 L805.2 165.6 L812.6 165.0 L820.1 164.5 L827.6 164.0 L835.1 163.5 L842.5 163.0 L850.0 162.5" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M110.0 444.2 L117.5 428.4 L124.9 414.7 L132.4 403.1 L139.9 393.5 L147.4 385.6 L154.8 379.4 L162.3 374.5 L169.8 370.9 L177.3 368.2 L184.7 366.4 L192.2 365.2 L199.7 364.7 L207.2 364.6 L214.6 364.8 L222.1 365.4 L229.6 366.1 L237.1 367.1 L244.5 368.2 L252.0 369.4 L259.5 370.7 L267.0 372.1 L274.4 373.5 L281.9 374.9 L289.4 376.3 L296.9 377.8 L304.3 379.2 L311.8 380.6 L319.3 382.0 L326.8 383.4 L334.2 384.7 L341.7 386.1 L349.2 387.4 L356.7 388.7 L364.1 389.9 L371.6 391.1 L379.1 392.3 L386.6 393.5 L394.0 394.6 L401.5 395.7 L409.0 396.8 L416.5 397.8 L423.9 398.8 L431.4 399.8 L438.9 400.8 L446.4 401.7 L453.8 402.6 L461.3 403.5 L468.8 404.4 L476.3 405.3 L483.7 406.1 L491.2 406.9 L498.7 407.7 L506.2 408.4 L513.6 409.2 L521.1 409.9 L528.6 410.6 L536.1 411.3 L543.5 412.0 L551.0 412.6 L558.5 413.3 L566.0 413.9 L573.4 414.5 L580.9 415.1 L588.4 415.7 L595.9 416.2 L603.3 416.8 L610.8 417.3 L618.3 417.9 L625.8 418.4 L633.2 418.9 L640.7 419.4 L648.2 419.9 L655.7 420.4 L663.1 420.8 L670.6 421.3 L678.1 421.7 L685.6 422.2 L693.0 422.6 L700.5 423.0 L708.0 423.4 L715.5 423.8 L722.9 424.2 L730.4 424.6 L737.9 425.0 L745.4 425.3 L752.8 425.7 L760.3 426.1 L767.8 426.4 L775.3 426.8 L782.7 427.1 L790.2 427.4 L797.7 427.7 L805.2 428.1 L812.6 428.4 L820.1 428.7 L827.6 429.0 L835.1 429.3 L842.5 429.6 L850.0 429.9" fill="none" stroke="#f47230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="850.0" cy="162.5" r="9" fill="#257de0" stroke="#fafafa" stroke-width="4"/>
+    <circle cx="850.0" cy="429.9" r="9" fill="#f47230" stroke="#fafafa" stroke-width="4"/>
+    <circle cx="205.6" cy="364.5" r="9" fill="#f47230" stroke="#fafafa" stroke-width="4"/>
+    <text x="281.0" y="84.0" font-size="30" fill="#191919">linear (ideal)</text>
+    <text x="876.0" y="152.5" font-size="32" fill="#191919" font-weight="700">Amdahl: 16,8</text>
+    <text x="876.0" y="184.5" font-size="28" fill="#191919">nur Contention</text>
+    <text x="876.0" y="214.5" font-size="28" fill="#191919">(5 % seriell),</text>
+    <text x="876.0" y="244.5" font-size="28" fill="#191919">Grenze 20-fach</text>
+    <text x="876.0" y="333.9" font-size="32" fill="#191919" font-weight="700">USL: 1,8</text>
+    <text x="876.0" y="365.9" font-size="28" fill="#191919">zusätzlich Coherency:</text>
+    <text x="876.0" y="395.9" font-size="28" fill="#191919">Abgleich jeder mit jedem</text>
+    <line x1="215.6" y1="354.5" x2="361.6" y2="319.5" stroke="#666666" stroke-width="2" stroke-linecap="butt"/>
+    <text x="371.6" y="298.1" font-size="28" fill="#191919">Maximum bei rund 14 Knoten,</text>
+    <text x="371.6" y="328.1" font-size="28" fill="#191919">danach sinkt der Speedup</text>
+    <text x="110.0" y="578.0" font-size="25" fill="#666666" font-style="italic">berechnet mit 5 % seriellem Anteil (Contention) und Coherency-Koeffizient 0,005</text>
+  </g>
+</svg>

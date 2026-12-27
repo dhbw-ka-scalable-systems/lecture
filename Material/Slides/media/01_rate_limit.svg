@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc" lang="de">
+  <title id="title">Rate Limiting: Requests eines Clients gegen das Limit</title>
+  <desc id="desc">Schematische Requests pro Minute eines einzelnen Partners über zwölf Minuten. Das Limit liegt bei 100 Requests pro Minute. In den Minuten 5 bis 8 springt der Partner auf 175 bis 190 Requests pro Minute; der Anteil über dem Limit wird mit 429 Too Many Requests abgelehnt.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="110.0" y1="387.5" x2="1150.0" y2="387.5" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="110.0" y1="202.5" x2="1150.0" y2="202.5" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="110.0" y1="110.0" x2="1150.0" y2="110.0" stroke="#e7e7e7" stroke-width="2" stroke-linecap="butt"/>
+    <text x="96.0" y="489.0" font-size="28" fill="#666666" text-anchor="end">0</text>
+    <text x="96.0" y="396.5" font-size="28" fill="#666666" text-anchor="end">50</text>
+    <text x="96.0" y="304.0" font-size="28" fill="#666666" text-anchor="end">100</text>
+    <text x="96.0" y="211.5" font-size="28" fill="#666666" text-anchor="end">150</text>
+    <text x="96.0" y="119.0" font-size="28" fill="#666666" text-anchor="end">200</text>
+    <line x1="110.0" y1="480.0" x2="1150.0" y2="480.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="110.0" y1="480.0" x2="110.0" y2="110.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="1150.0" y="558.0" font-size="30" fill="#666666" text-anchor="end">Minute</text>
+    <text x="110.0" y="88.0" font-size="30" fill="#666666">Requests pro Minute, ein Partner</text>
+    <rect x="130.3" y="406.0" width="46.0" height="74.0" rx="6" fill="#257de0"/>
+    <rect x="130.3" y="414.0" width="46.0" height="66.0" rx="0" fill="#257de0"/>
+    <text x="153.3" y="514.0" font-size="28" fill="#666666" text-anchor="middle">1</text>
+    <rect x="217.0" y="396.8" width="46.0" height="83.2" rx="6" fill="#257de0"/>
+    <rect x="217.0" y="404.8" width="46.0" height="75.2" rx="0" fill="#257de0"/>
+    <text x="240.0" y="514.0" font-size="28" fill="#666666" text-anchor="middle">2</text>
+    <rect x="303.7" y="406.0" width="46.0" height="74.0" rx="6" fill="#257de0"/>
+    <rect x="303.7" y="414.0" width="46.0" height="66.0" rx="0" fill="#257de0"/>
+    <text x="326.7" y="514.0" font-size="28" fill="#666666" text-anchor="middle">3</text>
+    <rect x="390.3" y="387.5" width="46.0" height="92.5" rx="6" fill="#257de0"/>
+    <rect x="390.3" y="395.5" width="46.0" height="84.5" rx="0" fill="#257de0"/>
+    <text x="413.3" y="514.0" font-size="28" fill="#666666" text-anchor="middle">4</text>
+    <rect x="477.0" y="295.0" width="46.0" height="185.0" rx="0" fill="#257de0"/>
+    <rect x="477.0" y="147.0" width="46.0" height="144.0" rx="6" fill="#f47230"/>
+    <rect x="477.0" y="155.0" width="46.0" height="136.0" rx="0" fill="#f47230"/>
+    <text x="500.0" y="514.0" font-size="28" fill="#666666" text-anchor="middle">5</text>
+    <rect x="563.7" y="295.0" width="46.0" height="185.0" rx="0" fill="#257de0"/>
+    <rect x="563.7" y="128.5" width="46.0" height="162.5" rx="6" fill="#f47230"/>
+    <rect x="563.7" y="136.5" width="46.0" height="154.5" rx="0" fill="#f47230"/>
+    <text x="586.7" y="514.0" font-size="28" fill="#666666" text-anchor="middle">6</text>
+    <rect x="650.3" y="295.0" width="46.0" height="185.0" rx="0" fill="#257de0"/>
+    <rect x="650.3" y="137.8" width="46.0" height="153.2" rx="6" fill="#f47230"/>
+    <rect x="650.3" y="145.8" width="46.0" height="145.2" rx="0" fill="#f47230"/>
+    <text x="673.3" y="514.0" font-size="28" fill="#666666" text-anchor="middle">7</text>
+    <rect x="737.0" y="295.0" width="46.0" height="185.0" rx="0" fill="#257de0"/>
+    <rect x="737.0" y="156.2" width="46.0" height="134.8" rx="6" fill="#f47230"/>
+    <rect x="737.0" y="164.2" width="46.0" height="126.8" rx="0" fill="#f47230"/>
+    <text x="760.0" y="514.0" font-size="28" fill="#666666" text-anchor="middle">8</text>
+    <rect x="823.7" y="387.5" width="46.0" height="92.5" rx="6" fill="#257de0"/>
+    <rect x="823.7" y="395.5" width="46.0" height="84.5" rx="0" fill="#257de0"/>
+    <text x="846.7" y="514.0" font-size="28" fill="#666666" text-anchor="middle">9</text>
+    <rect x="910.3" y="396.8" width="46.0" height="83.2" rx="6" fill="#257de0"/>
+    <rect x="910.3" y="404.8" width="46.0" height="75.2" rx="0" fill="#257de0"/>
+    <text x="933.3" y="514.0" font-size="28" fill="#666666" text-anchor="middle">10</text>
+    <rect x="997.0" y="406.0" width="46.0" height="74.0" rx="6" fill="#257de0"/>
+    <rect x="997.0" y="414.0" width="46.0" height="66.0" rx="0" fill="#257de0"/>
+    <text x="1020.0" y="514.0" font-size="28" fill="#666666" text-anchor="middle">11</text>
+    <rect x="1083.7" y="396.8" width="46.0" height="83.2" rx="6" fill="#257de0"/>
+    <rect x="1083.7" y="404.8" width="46.0" height="75.2" rx="0" fill="#257de0"/>
+    <text x="1106.7" y="514.0" font-size="28" fill="#666666" text-anchor="middle">12</text>
+    <line x1="110.0" y1="295.0" x2="1150.0" y2="295.0" stroke="#666666" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 8"/>
+    <text x="124.0" y="281.0" font-size="30" fill="#191919">Limit: 100 pro Minute</text>
+    <rect x="440.0" y="34.0" width="26.0" height="26.0" rx="4" fill="#257de0"/>
+    <text x="478.0" y="56.0" font-size="30" fill="#191919">beantwortet</text>
+    <rect x="670.0" y="34.0" width="26.0" height="26.0" rx="4" fill="#f47230"/>
+    <text x="708.0" y="56.0" font-size="30" fill="#191919">abgelehnt: 429 Too Many Requests</text>
+    <text x="110.0" y="576.0" font-size="25" fill="#666666" font-style="italic">schematisch</text>
+  </g>
+</svg>

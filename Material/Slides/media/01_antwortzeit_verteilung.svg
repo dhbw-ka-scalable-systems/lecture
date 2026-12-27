@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc" lang="de">
+  <title id="title">Antwortzeit ist eine Verteilung</title>
+  <desc id="desc">Schematische Verteilung der Antwortzeiten mit langem rechten Rand. Der Median p50 liegt links vom Mittelwert, weil wenige sehr langsame Requests den Mittelwert nach rechts ziehen; p99 liegt weit rechts, 1 Prozent der Requests ist noch langsamer.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="110.0" y1="470.0" x2="1150.0" y2="470.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="110.0" y1="470.0" x2="110.0" y2="110.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="butt"/>
+    <text x="1150.0" y="522.0" font-size="30" fill="#666666" text-anchor="end">Antwortzeit →</text>
+    <text x="110.0" y="88.0" font-size="30" fill="#666666">Anzahl Requests</text>
+    <rect x="130.6" y="437.8" width="14.6" height="32.2" rx="3" fill="#257de0"/>
+    <rect x="149.1" y="344.7" width="14.6" height="125.3" rx="3" fill="#257de0"/>
+    <rect x="167.7" y="247.0" width="14.6" height="223.0" rx="3" fill="#257de0"/>
+    <rect x="186.3" y="179.0" width="14.6" height="291.0" rx="3" fill="#257de0"/>
+    <rect x="204.9" y="144.7" width="14.6" height="325.3" rx="3" fill="#257de0"/>
+    <rect x="223.4" y="136.7" width="14.6" height="333.3" rx="3" fill="#257de0"/>
+    <rect x="242.0" y="146.1" width="14.6" height="323.9" rx="3" fill="#257de0"/>
+    <rect x="260.6" y="165.7" width="14.6" height="304.3" rx="3" fill="#257de0"/>
+    <rect x="279.1" y="190.4" width="14.6" height="279.6" rx="3" fill="#257de0"/>
+    <rect x="297.7" y="216.9" width="14.6" height="253.1" rx="3" fill="#257de0"/>
+    <rect x="316.3" y="243.3" width="14.6" height="226.7" rx="3" fill="#257de0"/>
+    <rect x="334.9" y="268.4" width="14.6" height="201.6" rx="3" fill="#257de0"/>
+    <rect x="353.4" y="291.5" width="14.6" height="178.5" rx="3" fill="#257de0"/>
+    <rect x="372.0" y="312.5" width="14.6" height="157.5" rx="3" fill="#257de0"/>
+    <rect x="390.6" y="331.2" width="14.6" height="138.8" rx="3" fill="#257de0"/>
+    <rect x="409.1" y="347.9" width="14.6" height="122.1" rx="3" fill="#257de0"/>
+    <rect x="427.7" y="362.6" width="14.6" height="107.4" rx="3" fill="#257de0"/>
+    <rect x="446.3" y="375.5" width="14.6" height="94.5" rx="3" fill="#257de0"/>
+    <rect x="464.9" y="386.9" width="14.6" height="83.1" rx="3" fill="#257de0"/>
+    <rect x="483.4" y="396.8" width="14.6" height="73.2" rx="3" fill="#257de0"/>
+    <rect x="502.0" y="405.5" width="14.6" height="64.5" rx="3" fill="#257de0"/>
+    <rect x="520.6" y="413.1" width="14.6" height="56.9" rx="3" fill="#257de0"/>
+    <rect x="539.1" y="419.7" width="14.6" height="50.3" rx="3" fill="#257de0"/>
+    <rect x="557.7" y="425.5" width="14.6" height="44.5" rx="3" fill="#257de0"/>
+    <rect x="576.3" y="430.6" width="14.6" height="39.4" rx="3" fill="#257de0"/>
+    <rect x="594.9" y="435.1" width="14.6" height="34.9" rx="3" fill="#257de0"/>
+    <rect x="613.4" y="439.0" width="14.6" height="31.0" rx="3" fill="#257de0"/>
+    <rect x="632.0" y="442.5" width="14.6" height="27.5" rx="3" fill="#257de0"/>
+    <rect x="650.6" y="445.5" width="14.6" height="24.5" rx="3" fill="#257de0"/>
+    <rect x="669.1" y="448.1" width="14.6" height="21.9" rx="3" fill="#257de0"/>
+    <rect x="687.7" y="450.5" width="14.6" height="19.5" rx="3" fill="#257de0"/>
+    <rect x="706.3" y="452.6" width="14.6" height="17.4" rx="3" fill="#257de0"/>
+    <rect x="724.9" y="454.4" width="14.6" height="15.6" rx="3" fill="#257de0"/>
+    <rect x="743.4" y="456.0" width="14.6" height="14.0" rx="3" fill="#257de0"/>
+    <rect x="762.0" y="457.4" width="14.6" height="12.6" rx="3" fill="#257de0"/>
+    <rect x="780.6" y="458.7" width="14.6" height="11.3" rx="3" fill="#257de0"/>
+    <rect x="799.1" y="459.9" width="14.6" height="10.1" rx="3" fill="#257de0"/>
+    <rect x="817.7" y="460.9" width="14.6" height="9.1" rx="3" fill="#257de0"/>
+    <rect x="836.3" y="461.8" width="14.6" height="8.2" rx="3" fill="#257de0"/>
+    <rect x="854.9" y="462.6" width="14.6" height="7.4" rx="3" fill="#257de0"/>
+    <rect x="873.4" y="463.3" width="14.6" height="6.7" rx="3" fill="#257de0"/>
+    <rect x="892.0" y="463.9" width="14.6" height="6.1" rx="3" fill="#257de0"/>
+    <rect x="910.6" y="464.5" width="14.6" height="5.5" rx="3" fill="#257de0"/>
+    <rect x="929.1" y="465.0" width="14.6" height="5.0" rx="3" fill="#257de0"/>
+    <rect x="947.7" y="465.5" width="14.6" height="4.5" rx="3" fill="#257de0"/>
+    <rect x="966.3" y="465.9" width="14.6" height="4.1" rx="3" fill="#257de0"/>
+    <rect x="984.9" y="466.2" width="14.6" height="3.8" rx="3" fill="#257de0"/>
+    <rect x="1003.4" y="466.6" width="14.6" height="3.4" rx="3" fill="#257de0"/>
+    <rect x="1022.0" y="466.9" width="14.6" height="3.1" rx="3" fill="#257de0"/>
+    <rect x="1040.6" y="467.2" width="14.6" height="2.8" rx="3" fill="#257de0"/>
+    <rect x="1059.1" y="467.4" width="14.6" height="2.6" rx="3" fill="#257de0"/>
+    <rect x="1077.7" y="467.6" width="14.6" height="2.4" rx="3" fill="#257de0"/>
+    <rect x="1096.3" y="467.8" width="14.6" height="2.2" rx="3" fill="#257de0"/>
+    <rect x="1114.9" y="468.0" width="14.6" height="2.0" rx="3" fill="#257de0"/>
+    <rect x="1133.4" y="468.2" width="14.6" height="1.8" rx="3" fill="#257de0"/>
+    <line x1="295.7" y1="470.0" x2="295.7" y2="130.0" stroke="#666666" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 8"/>
+    <line x1="342.4" y1="470.0" x2="342.4" y2="130.0" stroke="#666666" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 8"/>
+    <line x1="992.6" y1="470.0" x2="992.6" y2="130.0" stroke="#666666" stroke-width="3" stroke-linecap="butt" stroke-dasharray="12 8"/>
+    <text x="285.7" y="118.0" font-size="32" fill="#191919" text-anchor="end" font-weight="700">p50</text>
+    <text x="352.4" y="118.0" font-size="32" fill="#191919" font-weight="700">Mittelwert</text>
+    <text x="992.6" y="118.0" font-size="32" fill="#191919" text-anchor="middle" font-weight="700">p99</text>
+    <text x="492.4" y="246.8" font-size="30" fill="#191919">wenige sehr langsame Requests</text>
+    <text x="492.4" y="280.8" font-size="30" fill="#191919">ziehen den Mittelwert nach rechts</text>
+    <text x="1006.6" y="410.0" font-size="30" fill="#191919">1 % ist noch</text>
+    <text x="1006.6" y="444.0" font-size="30" fill="#191919">langsamer</text>
+    <text x="110.0" y="566.0" font-size="25" fill="#666666" font-style="italic">schematisch</text>
+  </g>
+</svg>
