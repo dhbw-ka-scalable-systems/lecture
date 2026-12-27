@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Lecture material, not software: slides and notes for "Skalierbare Systeme" at DHBW Karlsruhe, written in pandoc Markdown and compiled to PDF with LaTeX. The default branch is the year (`2026`). `TODO.md` is the working plan: session table with dates and lecturers, the AI-engineering thread, cross references between sessions, conventions and open points. Read it before changing content. Sessions 1 to 4 have been held and are the pattern for new or reworked sessions: structure, density, diagrams, exercises. The tooling is shared with the Web Engineering lecture (github.com/DHBW-KA-Webengineering/Lecture_Webengineering), which is the pattern for tooling questions not covered here.
+Lecture material, not software: slides and notes for "Skalierbare Systeme" at DHBW Karlsruhe, written in pandoc Markdown and compiled to PDF with LaTeX. The default branch is the year of the next run (`2027` since December 2026). The branch of a finished run (`2026`) is not changed anymore; all work lands on the default branch. `TODO.md` is the working plan: session table with dates and lecturers, the AI-engineering thread, cross references between sessions, conventions and open points. Read it before changing content. Sessions 1 to 4 have been held and are the pattern for new or reworked sessions: structure, density, diagrams, exercises. The tooling is shared with the Web Engineering lecture (github.com/DHBW-KA-Webengineering/Lecture_Webengineering), which is the pattern for tooling questions not covered here.
 
 ## Build
 

@@ -1,6 +1,6 @@
 # Skalierbare Systeme
 
-Content (slides & notes) for the lecture "Skalierbare Systeme" @ DHBW Karlsruhe, winter semester 2026, by Lukas Panni and Silas Schnurr.
+Content (slides & notes) for the lecture "Skalierbare Systeme" @ DHBW Karlsruhe by Lukas Panni and Silas Schnurr. The default branch `2027` is the working state for the next run; branch `2026` holds the material as held in winter semester 2026.
 
 To download pre-built PDFs, head over to [Releases](https://github.com/dhbw-ka-scalable-systems/lecture/releases).
 The latest version can be downloaded [here](https://github.com/dhbw-ka-scalable-systems/lecture/releases/latest/download/build.zip).
