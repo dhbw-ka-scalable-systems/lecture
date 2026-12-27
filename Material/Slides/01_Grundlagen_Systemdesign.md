@@ -187,7 +187,7 @@ Wikipedia:
 skinparam defaultFontSize 20
 skinparam shadowing false
 node "4 Kerne\n16 GB" as v1
-node "\n16 Kerne\n64 GB\n" as v2 #FBE2C8
+node "\n16 Kerne\n64 GB\n" as v2 #F9C68F
 v1 -right-> v2 : aufrüsten
 @enduml
 ```
@@ -200,12 +200,12 @@ v1 -right-> v2 : aufrüsten
 skinparam defaultFontSize 20
 skinparam shadowing false
 node "4 Kerne\n16 GB" as h0
-node "4 Kerne\n16 GB" as h1 #FBE2C8
-node "4 Kerne\n16 GB" as h2 #FBE2C8
-node "4 Kerne\n16 GB" as h3 #FBE2C8
-h0 -right[hidden]- h1
-h0 -down[hidden]- h2
-h1 -down[hidden]- h3
+node "4 Kerne\n16 GB" as h1 #F9C68F
+node "4 Kerne\n16 GB" as h2 #F9C68F
+node "4 Kerne\n16 GB" as h3 #F9C68F
+h0 -[hidden]right- h1
+h0 -[hidden]down- h2
+h1 -[hidden]down- h3
 @enduml
 ```
 :::
@@ -236,9 +236,9 @@ node "eine große Maschine" {
   rectangle "CPU" as c2
   rectangle "RAM" as r
   rectangle "Platte" as d
-  c1 -right[hidden]- c2
-  c1 -down[hidden]- r
-  c2 -down[hidden]- d
+  c1 -[hidden]right- c2
+  c1 -[hidden]down- r
+  c2 -[hidden]down- d
 }
 @enduml
 ```
@@ -266,8 +266,8 @@ d2 --> dd
 @startuml
 skinparam defaultFontSize 20
 skinparam shadowing false
-node "CPU, RAM,\nPlatte" as n1 #FBE2C8
-node "CPU, RAM,\nPlatte" as n2 #FBE2C8
+node "CPU, RAM,\nPlatte" as n1 #F9C68F
+node "CPU, RAM,\nPlatte" as n2 #F9C68F
 n1 <-right-> n2 : nur\nNetzwerk
 @enduml
 ```
@@ -450,7 +450,7 @@ skinparam defaultFontSize 20
 skinparam shadowing false
 skinparam ranksep 30
 actor "Kunden" as K
-[Shop-Server\nEngpass und\nSingle Point\nof Failure] as S #F3D3D3
+[Shop-Server\nEngpass und\nSingle Point\nof Failure] as S #F2B5B5
 database "Datenbank" as DB
 K --> S
 S --> DB
@@ -468,10 +468,10 @@ left to right direction
 skinparam ranksep 16
 skinparam nodesep 16
 actor "Kunden" as K
-[Load\nBalancer] as LB #FBE2C8
+[Load\nBalancer] as LB #F9C68F
 [Shop 1] as S1
 [Shop 2] as S2
-[Shop 3\nHealth Check\nschlägt fehl] as S3 #F3D3D3
+[Shop 3\nHealth Check\nschlägt fehl] as S3 #F2B5B5
 database "Daten-\nbank" as DB
 K --> LB
 LB --> S1
@@ -508,7 +508,7 @@ left to right direction
 skinparam ranksep 16
 skinparam nodesep 70
 actor "Kundin an der\nUS-Westküste" as K
-node "CDN-Edge\nUS-Westküste" as E #FBE2C8
+node "CDN-Edge\nUS-Westküste" as E #F9C68F
 node "Origin:\nShop-Server\nin Europa" as O
 K --> E : Bilder, JavaScript:\nwenige ms je Roundtrip
 E ..> O : nur, wenn die Edge\ndie Datei noch nicht hat
@@ -540,7 +540,7 @@ skinparam defaultFontSize 20
 skinparam shadowing false
 hide footbox
 participant "Shop" as S
-participant "Cache" as C #FBE2C8
+participant "Cache" as C #F9C68F
 database "Datenbank" as DB
 S -> C : Produkt 42?
 C --> S : nicht vorhanden
@@ -559,7 +559,7 @@ skinparam defaultFontSize 20
 skinparam shadowing false
 hide footbox
 participant "Shop" as S
-participant "Cache" as C #FBE2C8
+participant "Cache" as C #F9C68F
 database "Datenbank" as DB
 S -> C : Produkt 42?
 C --> S : Produkt 42
@@ -621,9 +621,9 @@ skinparam defaultFontSize 18
 skinparam shadowing false
 hide footbox
 participant "Browser" as B
-participant "Resolver\ndes Providers" as R #FBE2C8
-participant "Root- und\nTLD-Server" as T #FBE2C8
-participant "Nameserver von\nshop.example" as N #FBE2C8
+participant "Resolver\ndes Providers" as R #F9C68F
+participant "Root- und\nTLD-Server" as T #F9C68F
+participant "Nameserver von\nshop.example" as N #F9C68F
 participant "Shop\n203.0.113.10" as S
 B -> R : shop.example?
 R -> T : wer ist zuständig?
@@ -724,7 +724,7 @@ skinparam defaultFontSize 20
 skinparam shadowing false
 skinparam ranksep 40
 skinparam nodesep 150
-file "zahlung.proto\nService und Nachrichten" as P #FBE2C8
+file "zahlung.proto\nService und Nachrichten" as P #F9C68F
 [Bestellung\nClient-Code generiert] as C
 [Zahlung\nServer-Gerüst generiert] as Z
 P ..> C : Code-Generierung
@@ -774,7 +774,7 @@ skinparam defaultFontSize 20
 skinparam shadowing false
 hide footbox
 participant "App" as A
-participant "Shop" as S #FBE2C8
+participant "Shop" as S #F9C68F
 A -> S : Verbindung öffnen
 S -> A : bezahlt
 A -> S : Lieferadresse ändern
@@ -835,7 +835,7 @@ skinparam nodesep 30
 actor "Browser" as b
 actor "App" as a
 actor "Partner" as p
-[API Gateway\nTLS, Authentifizierung,\nRate Limiting, Routing] as GW #FBE2C8
+[API Gateway\nTLS, Authentifizierung,\nRate Limiting, Routing] as GW #F9C68F
 [Katalog] as k
 [Warenkorb] as w
 [Bestellung] as o
@@ -889,9 +889,9 @@ skinparam shadowing false
 left to right direction
 skinparam ranksep 40
 skinparam nodesep 12
-[Katalog, Warenkorb,\nBestellung] as m1 #FBE2C8
-[Katalog, Warenkorb,\nBestellung] as m2 #FBE2C8
-[Katalog, Warenkorb,\nBestellung] as m3 #FBE2C8
+[Katalog, Warenkorb,\nBestellung] as m1 #F9C68F
+[Katalog, Warenkorb,\nBestellung] as m2 #F9C68F
+[Katalog, Warenkorb,\nBestellung] as m3 #F9C68F
 database "eine\nDatenbank" as d
 m1 --> d
 m2 --> d
@@ -909,9 +909,9 @@ skinparam shadowing false
 left to right direction
 skinparam ranksep 40
 skinparam nodesep 8
-[Katalog] as k1 #FBE2C8
-[Katalog] as k2 #FBE2C8
-[Katalog] as k3 #FBE2C8
+[Katalog] as k1 #F9C68F
+[Katalog] as k2 #F9C68F
+[Katalog] as k3 #F9C68F
 [Warenkorb] as w
 [Bestellung] as o
 database "Katalog-DB" as dk
@@ -1051,7 +1051,7 @@ skinparam shadowing false
 hide footbox
 actor "Kundin" as K
 participant "Bestellung" as B
-queue "Queue" as Q #FBE2C8
+queue "Queue" as Q #F9C68F
 participant "Mail-Dienst" as M
 K -> B : bestellen
 B ->> Q : Mail-Auftrag
@@ -1114,8 +1114,8 @@ left to right direction
 skinparam ranksep 60
 skinparam nodesep 40
 queue "Event Stream\nBestell-Ereignisse" as ES
-[Betrugserkennung\nStream: Ergebnis\nin Sekunden] as F #FBE2C8
-[Abrechnung, Reports\nBatch: Ergebnis\nnach Stunden] as BA #FBE2C8
+[Betrugserkennung\nStream: Ergebnis\nin Sekunden] as F #F9C68F
+[Abrechnung, Reports\nBatch: Ergebnis\nnach Stunden] as BA #F9C68F
 ES ..> F : jedes Ereignis\nsofort
 ES ..> BA : nachts alle\nEreignisse auf einmal
 @enduml
@@ -1198,9 +1198,9 @@ lb --> kat
 kat --> cache
 kat --> kdb
 gw --> cart
-cart -[#C0560A]-> kat : <color:#C0560A>Preise, gRPC</color>
+cart -[#1F6FB2]-> kat : <color:#1F6FB2>Preise, gRPC</color>
 gw --> order
-order -[#C0560A]-> pay : <color:#C0560A>gRPC</color>
+order -[#1F6FB2]-> pay : <color:#1F6FB2>gRPC</color>
 order --> odb
 order ..> mq
 mq ..> mail

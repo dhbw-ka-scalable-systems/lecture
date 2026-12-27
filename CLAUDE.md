@@ -18,6 +18,7 @@ Requires PowerShell 7 (`pwsh`, the script uses `ForEach-Object -Parallel`), pand
 - Files under `Material/Slides/` are built as beamer slides with `--slide-level 2`; everything else under `Material/` as a plain PDF. The output folder mirrors the parent folder name.
 - The full run concatenates all slide files into `build/script.pdf` through a temporary `Material/Slides/99_Script.md`, which it deletes afterwards. Do not create a file with that name.
 - The script fails hard if any PDF does not compile and prints the pandoc/LaTeX log for each failure.
+- The CI container renders diagrams with PlantUML 1.2020.2 (the Ubuntu package), usually older than a local install. It rejects newer syntax (write `-[hidden]right-`, not `-right[hidden]-`) and draws the old default skin (yellow boxes, red lines), which is how the released PDFs look. A diagram that builds locally can still fail in CI.
 - There is no lint or test. The CI workflow (`.github/workflows/create-release.yml`) builds on every push and is the compile check when the toolchain is not installed locally. On the default branch it also publishes `build.zip` as a GitHub release, which is where students download the PDFs.
 
 ## How a slide file works
