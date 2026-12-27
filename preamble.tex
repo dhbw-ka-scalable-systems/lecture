@@ -16,3 +16,6 @@
 
 % More vertical padding in tables
 \renewcommand{\arraystretch}{1.3}
+
+% Space above block quotes: without it a quote sticks to a list or an arrow line right before it
+\AddToHook{env/quote/before}{\par\vspace*{0.5em}}
